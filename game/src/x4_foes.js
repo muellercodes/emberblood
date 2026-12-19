@@ -559,7 +559,7 @@ function n4e2Split(e,first){
   n4fPuff(e.x,e.y-16,'90,60,150',22); if(!e.n4bal){ e.x=spots[0].x; e.y=spots[0].y; e.mv=null; e.tele=null; e.state='chase'; n4fPuff(e.x,e.y-16,'90,60,150',22); }
   for(let i=1;i<=n;i++){ const c=makeEnemy('n_echo_vclone',spots[i].x,spots[i].y,{level:L,aggro:true,elite:false,homeX:spots[i].x,homeY:spots[i].y,leash:99999}); c.spawnIn=0.2; c.cd=rand(0.6,1.6); n4fPuff(c.x,c.y-16,'90,60,150',18); }
   SFX.play('cast'); if(!first) n4fSay(e,'n_echo_vesper',pick([S('Which one is me? Guess!','Which one is me?'),S('Try to keep up this time.','Keep up!')]),8);
-  if(first) n4fTip('clones',S('Clones!','Clones!'),S('Only the real one stays still and clear; the clones flicker. A Shadow Dash through a clone pops it. Whip the real one!','Clones flicker. Dash through them! Whip the real one!'));
+  if(first) n4fTip('clones',S('Clones!','Clones!'),S('Only the real one stays still and clear. The clones flicker. A Shadow Dash through a clone pops it. Whip the real one!','Clones flicker. Dash through them! Whip the real one!'));
 }
 // the whip yank: she is pulled off her feet (the main window)
 function n4e2Yank(e){ e.n4stag=byDiff(4,3,2); e.yanks=(e.yanks||0)+1; e.mv=null; e.tele=null; e.state='dizzy'; e.dizzyT=0; shake(6); SFX.play('block'); n4fTxt(e,S('YANK! She is off her feet!','Yank! She falls!'),'#ffe066',16); n4fEv('yank'); }
@@ -736,7 +736,7 @@ function n4fLoop(){ if(typeof P3==='undefined'||!P3.ride) return; const R=P3.rid
 if(typeof F2HC!=='undefined'&&F2HC.f_glaciar) F2HC.n_echo_glaciar=F2HC.f_glaciar;
 defineFoe('n_echo_glaciar',{boss:true,name:'Echo of the Ice Dragon',title:S('The Cold Shoulder','A shadow of Glaciar'),short:'Echo of the Ice Dragon',
   lv:22,hp:15000,r:60,speed:60,dmg:26,value:1000,kbRes:0,dcol:'70,80,140',phases:[0.5],
-  phaseText:[[S('The Wind!','The Wind!'),S('She flies! Ride the wind ring and hit her from the air. Pound her when she lands; bomb her mouth when she breathes in!','She flies! Ride the wind! Pound her when she lands!'),['n_echo_glaciar',S('Cold keeps things. Nothing leaves.','Cold keeps things!')]]],
+  phaseText:[[S('The Wind!','The Wind!'),S('She flies! Ride the wind ring and hit her from the air. Pound her when she lands. Bomb her mouth when she breathes in!','She flies! Ride the wind! Pound her when she lands!'),['n_echo_glaciar',S('Cold keeps things. Nothing leaves.','Cold keeps things!')]]],
   init(e){ if(typeof f2BossInit==='function') f2BossInit(e); const C=N4E3.C; e.mode='coil'; e.z=0; e.fly=0; e.c8=rand(0,TAU); e.homeX=C.x; e.homeY=C.y; e.r0=60; e.leash=99999; e.n4shield=true; e.stuns=0;
     e.f2ctx={cx:C.x,cy:C.y,R:N4E3.R,A:null,rect:false}; e.n4edK=(e.edK||1)*Math.pow(1.10,22-17); e.edK=e.n4edK; n4fBossIn(e); },
   onPhase(e,i){ if(i===1){ e.mode='n4air'; e.mv=null; e.tele=null; e.state='takeoff'; e.st=1; e.n4slamT=5; e.n4inhT=9; if(N4F.fight) N4F.fight.fly=true; if(typeof n4wCalm==='function') n4wCalm('cz_echo3',true); n4e3Stream(true);

@@ -142,7 +142,7 @@ function cinderAfterWorld(){
 }
 function cinderPlaces(){
   const sign=(id,x,y,full,simple)=>addLandmark({id,k:'sign',x,y,r:8,text:S(full,simple),prompt:'Read the sign',noNudge:true});
-  sign('a1_cm_sign0',7130,2830,'Cinder Mountain. The Throne of Cinders is at the very top. Stairs and ramps go up; the edges you can hop down are the quick way back.','Cinder Mountain. Climb to the top!');
+  sign('a1_cm_sign0',7130,2830,'Cinder Mountain. The Throne of Cinders is at the very top. Stairs and ramps go up. The edges you can hop down are the quick way back.','Cinder Mountain. Climb to the top!');
   sign('a1_cm_sign1',7830,2330,'The winds are too strong for wings here. Hot air vents carry you up, so look for the glowing cracks. Also: the low ledge to the north wants a Double Jump.','No flying here. Look for vents. Double Jump the low ledge!');
   sign('a1_cm_sign2',7640,1940,'Step into the vent, jump and spread your wings. Ride the hot air up!','Jump in the vent and fly up!');
   if(typeof reachChest==='function') reachChest('a1_cm_chest',8240,2318,{coins:70,xp:240,title:S('The mesa chest','Mesa chest'),sub:S('70 coins, and a fine view of the stairs','70 coins!'),say:[S(`A little flat-topped rock with a chest on it. Only a double jump gets up here.`,`A rock with a chest on top. Two jumps got you here!`),S(`Inside: 70 coins and a note: "If you can read this, you can jump twice. Show-off."`,`70 coins and a note: "Show-off!"`)]});
