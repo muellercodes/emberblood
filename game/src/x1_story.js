@@ -1199,10 +1199,13 @@ B('c1_moon','kid',()=>!!G.flags&&(G.flags.moon==null?100:G.flags.moon)<100&&(G.f
 // cliffs below do not block him; the edges of the roofs do), gaps drop him back to the last roof, the step needs a
 // Double Jump (or the slower ladder at its side), the conveyor bridge lurches, chimneys puff steam on a beat, and a
 // clothesline slides him down to the last roof. She runs at 115 percent of Ash's walk and drops moth bombs.
+// (nightly Jan 1 2027, the human check in tools/playtest/hc_roofchase.py: the wide gap had its corner right at the lip, so
+// Ash had to turn and jump in the same instant; it now has a straight run-up. And a full sprint ran dry just as the
+// roofs ended, so one slip left Ash slower than her for good: on the roofs a sprint costs half on Normal, less on Easy.)
 const C1R={w:112,
   // [x0,y0,x1,y1,kind]: roof, gap, conv, steam, step, line, dome (the dome segments follow an arc)
   segs:[[7950,24870,8200,24800,'roof'],[8200,24800,8220,24620,'roof'],[8220,24620,7990,24600,'roof'],[7990,24600,7910,24600,'gap'],
-    [7910,24600,7740,24700,'roof'],[7740,24700,7640,24810,'roof'],[7640,24810,7531,24797,'gap2'],[7531,24797,7470,24610,'roof'],
+    [7910,24600,7740,24700,'roof'],[7740,24700,7729,24821,'roof'],[7729,24821,7640,24810,'roof'],[7640,24810,7531,24797,'gap2'],[7531,24797,7470,24610,'roof'],
     [7470,24610,7438,24530,'dome'],[7438,24530,7445,24440,'dome'],[7445,24440,7490,24365,'dome'],[7490,24365,7380,24380,'roof'],
     [7380,24380,7200,24400,'conv'],[7200,24400,7120,24360,'roof'],[7120,24360,6960,24340,'steam'],[6960,24340,6890,24450,'roof'],
     [6890,24450,6866,24530,'step'],[6866,24530,6820,24610,'roof'],[6820,24610,6650,24660,'line'],[6650,24660,6700,24520,'roof']],
@@ -1224,6 +1227,9 @@ const c1RChase=()=>!!(G&&G.mini&&G.mini.kind==='c_roofchase');
 { const base=terrainFix; terrainFix=function(e,ox,oy){ if(e===player&&c1RChase()) return c1RConfine(e,ox,oy); return base(e,ox,oy); }; }
 { const base=landOK; landOK=function(x,y){ if(c1RChase()&&x<IZX-50) return c1RProj(x,y).d<C1R.w/2+4; return base(x,y); }; }
 { const base=addOccluders; addOccluders=function(list){ if(c1RChase()) return; return base(list); }; }
+// and the house doors in the street below are not doors up here: running over one on the roofs took Ash inside,
+// which ended the chase (the human check found it at the first corner, over a Clock Quarter house)
+{ const base=doorWalkTick; doorWalkTick=function(dt){ if(c1RChase()&&!AREA) return; return base(dt); }; }
 // x1_world gives the Clock Quarter real height (level 2 streets, level 3 roofs, towers): the chase runs on its own roof
 // layer, so while it runs the faces underneath neither stop, climb nor hop Ash; the route's edges are the only walls
 { const base=updatePlayer; updatePlayer=function(dt,inp){ if(c1RChase()&&!AREA&&typeof ELV!=='undefined'){ ELV.ign++; try{ return base(dt,inp); } finally{ ELV.ign--; } } return base(dt,inp); }; }
@@ -1255,6 +1261,8 @@ MINI.c_roofchase={
   update(M,dt){
     const p=player, easy=c1Easy();
     if(M.done) return;
+    // a sprint costs less up here (Normal half, Easy a third, Hard the full price): one slip must not leave Ash winded and slower than her
+    if(p.sprinting&&!c1Hard()) p.stamina=Math.min(p.maxStamina,p.stamina+16*((p.stats&&p.stats.sprintK)||1)*(easy?0.67:0.5)*dt);
     // Ash's progress along the roofs
     const P=c1RProj(p.x,p.y); M.as=P.s; const air=(p.z||0)>2||p.flying;
     const g=P.g;

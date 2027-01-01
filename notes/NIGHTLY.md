@@ -34,9 +34,11 @@ of 5 on Easy. When it does not: watch the screenshots of the failures, find what
 frame-perfect timing, a thief that outruns full sprint, a hazard with no warning, no checkpoint after a long stretch, a
 goal that is hard to see, a camera that hides what matters), and fix that. Keep the challenge: make it fair and
 readable rather than trivial. Easy may be generous; Hard may stay hard. Say in the log what changed and how the pass
-rate moved. Add the check to tools/playtest so later nights keep running it.
+rate moved. Add the check to tools/playtest so later nights keep running it (tools/playtest/hc_<part>.py, with --verbose for a
+log of each attempt). Run human checks while the suite is not running when you can: sharing the CPU slows them a lot.
 The rotation, in order (the log says which was done last; take the next one not marked passed in the last 14 nights):
 - c_roofchase, the rooftop chase in Gearhaven (Act II). Drew says it is almost impossible for a person. First.
+  Passed Jan 1 2027 after fixes (tools/playtest/hc_roofchase.py; re-run it when the chase or Gearhaven changes).
 - c_dogchase (Act II), a1_follow and a1_skimrace (Act I), c_chalkwalk and c_regatta (Act II), f_sledrace (Act III),
   m_swimrace and m3p_fish (Act IV), the generic minis (race, chase, skyrace, seek, simon, defend) where the story uses them.
 - The Lantern Night thief chase (Act I), the ice slide rooms of the Glacier Maze (Act III), the ascent puzzles (Act V).
