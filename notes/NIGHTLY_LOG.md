@@ -16,5 +16,7 @@ open items; and a last line "Pushed: <the exact push text, or none>".
   quests the autoplay cannot finish after their act (c_chalk and c_regatta need their minigames, c_tail waits for 3
   springs, f_bombs, f_forge, f_juniper, m_lighthouse, m_moonfish, m_noodle and the five Act V quests time out or stop).
   Sort out which are test limits (known.json) and which are real.
+- A look to check: in tonight's looks shots, Gearhaven at noon in Realistic (Act II start, POI c_gearhaven) shows a dark
+  purple rounded band across the wall over the waterfall. It may be a shadow or a bridge drawn wrong.
 - Human check rotation starts with c_roofchase. Story slice rotation starts with slice 1.
 - Pushed: none
