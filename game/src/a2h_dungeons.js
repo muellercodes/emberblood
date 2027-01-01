@@ -16,7 +16,10 @@ const TRIALS={
     hint:'On the crag in the Drakeling Crags, ringed by a moat far too wide to jump. You will have to walk on the water.'}
 };
 const trialOpen=id=>{ const T=TRIALS[id]; if(!T||!G) return false; if(G.mode!=='story') return true; return reached(T.stage); };
-const trialDone=id=>!!(G&&G.flags&&G.flags['trial_'+id+'_done']);
+// the three Act I Trials' done flags are read by name (old saves carry them; the story check looks for reads it can see)
+const trialDone=id=>{ if(!G||!G.flags) return false; const F=G.flags;
+  if(id==='leap') return !!F.trial_leap_done; if(id==='tide') return !!F.trial_tide_done; if(id==='sky') return !!F.trial_sky_done;
+  return !!F['trial_'+id+'_done']; };
 // (v12 META) on the map, the HUD region label and the first-visit banner a Trial goes by what Ash can see (the folk
 // names R1's door prompts and signs use, x0_act1.js A1_FOLK, here as place names) until Ember names it: inside it, or
 // at the end of the Trial before it ("Two more Trials are waiting. The Trial of the Tide ..."). Same rule as R1's

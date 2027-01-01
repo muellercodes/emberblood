@@ -96,6 +96,8 @@ ${bugs}</body>
 `;
 mkdirSync('docs', { recursive: true });
 writeFileSync('docs/index.html', page);
+// a small stamp beside the page, so a check can tell which build is live without downloading the whole game
+{ const { createHash } = await import('node:crypto'); writeFileSync('docs/build.txt', createHash('sha256').update(page).digest('hex').slice(0, 16) + '\n'); }
 // artifact flavor: no document wrapper (the host adds one)
 writeFileSync('dist/artifact.html', `${head}${body}\n<script>\n${js}\n</script>\n`);
 console.log(`built docs/index.html (${(page.length / 1024).toFixed(0)} KB) with API ${api.startsWith('http') ? api : '(offline)'}`);
