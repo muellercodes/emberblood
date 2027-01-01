@@ -8,6 +8,9 @@ Playwright and Chromium must be installed (`pip install playwright` and `playwri
   Exit code 1 when a check failed.
 - `human.py` is the human-play standard and its helper (real key presses, a quarter second to react, no debug hooks
   during an attempt). Human checks are written on top of it, one part of the game at a time.
+- `hc_<part>.py` are the human checks written so far, one per part (`python3 tools/playtest/hc_roofchase.py --page
+  /tmp/eb_playtest/page_np.html --out /tmp/eb_playtest`; pass: 2 of 5 on Normal, 3 of 5 on Easy). The nightly re-runs them.
+  hc_roofchase: the rooftop chase in Gearhaven (Act II).
 - `known.json` lists test-driver stops that are not game bugs (a chapter or quest id and the step autoplay stops at).
 - `saves/` holds real saves made from earlier builds. The saves scenario loads each one into slot 1 and expects it
   to resume at its stage with no errors. Keep old ones; add new ones with `--make-saves` (it writes act<n>_end.json).

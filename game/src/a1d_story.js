@@ -50,7 +50,7 @@ const STORY={
   ],
   // (x0_act1.js puts the causeway warning, three lines, in after the third line)
   wren:[
-    ['wren',S(`There you are, Ash. Pebble brought Yara's note an hour ago. Come in, and mind the stacks. They lean.`,`Hello, Ash. Yara's crow said you were coming. Come in.`)],
+    ['wren',S(`There you are, Ash. Pebble brought Yara's note an hour ago. Come in, and mind the stacks. They lean.`,`Hello, Ash. Yara's crow brought a note. Come in.`)],
     ['wren',S(`Five Wards hold the chains. Hollow, which you lit, and four more around the valley: Ash, Crag, Sunken and Frost.`,`Five Wards hold the chains. You lit one. Four are left.`)],
     ['wren',S(`The Scaled Oath holds the Ash Ward, up the Ashen Road. Their High Priest, Morrow, means to put it out for good. Go there next.`,`The Oath holds the Ash Ward, up the Ashen Road. Go there next.`)],
     ['ash',`And when all five are burning?`],
@@ -60,7 +60,7 @@ const STORY={
   ],
   ward_ash:[
     ['bram',S(`Hah! Fire in the old stones again! You nailed it, kid. Bram's the name: the Warden with the big hammer and the bigger mouth.`,`Hah! Fire again! You nailed it! I'm Bram. Big hammer, bigger mouth.`)],
-    ['bram',S(`Three Wards left, kid. Crag, Mire and Frost. Take them in whatever order you like. Just don't take them lightly.`,`Three Wards left: Crag, Mire and Frost. Any order you like.`)],
+    ['bram',S(`Three Wards left, kid. Crag, Sunken and Frost. Take them in whatever order you like. Just don't take them lightly.`,`Three Wards left: Crag, Sunken and Frost. Any order you like.`)],
     ['bram',S(`And while you're out there, help folk when you can. A Warden who only looks after rocks is just a rock with opinions.`,`And help people when you can. Not just the Wards.`)]
   ],
   ward_crag:[
@@ -184,7 +184,7 @@ const ENDINGS={
   warden:{title:'The Sixth Warden',n:2,lines:[
     ['ash',S(`I'm not going to destroy you, Grandpa. But I'm not letting you out, either.`,`I won't destroy you, Grandpa. But I won't let you out.`)],
     ['narr',S(`Ash lit a sixth Ward-fire at the top of the mountain, with Emberblood fire. This one would never need a thousand-year deadline, because there would always be an Emberblood to tend it.`,`Ash lit a sixth Ward-fire on top of the mountain. An Emberblood will always tend it.`)],
-    ['iska',S(`Welcome, Sixth Warden. It's about time someone younger than eight hundred joined us.`,`Welcome, Sixth Warden. Finally, someone young!`)],
+    ['iska',S(`Welcome, Sixth Warden. It's about time someone younger than the mountain joined us.`,`Welcome, Sixth Warden. Finally, someone young!`)],
     ['ember',S(`(from the rim) He'll pretend he hates the visits. Visit anyway.`,`He'll say he hates visits. Visit anyway.`)],
     ['narr',S(`A grey moth with two pale moons painted on her wings lands on the arm of the throne, beside the sleeping dragon. She looks at you for a long moment. Then she flies straight up, toward the moon.`,`A grey moth lands by the sleeping dragon. She looks at you. Then she flies up to the moon.`)],
     ['narr',S(`Every Lantern Day after that, Ash climbed the mountain to say goodnight to Grandpa. Sometimes, Grandpa almost said goodnight back.`,`Every Lantern Day, Ash climbed up to say goodnight. Sometimes Grandpa almost said it back.`)]]},

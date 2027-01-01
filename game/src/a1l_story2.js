@@ -664,7 +664,7 @@ const YARA_CH={
   warcamp:[S(`Breathe, Ash. The Hollow Ward is lit. That's one. Four to go, and none of us is getting any younger.`,`One Ward is lit. Four to go.`)],
   three:[S(`Three Wards to go, and the mountain is breathing louder every night. I lie awake and listen to it.`,`Three Wards left. The mountain breathes louder every night.`)],
   gate:[S(`All five Wards burn. A thousand years of Wardens, and a kid with a tail finished the job. Nearly finished it.`,`All five Wards are lit! You nearly did it.`)],
-  done:[S(`A thousand and one Lantern Days. I'll light the first lantern again next year. Unless you'd like to.`,`Next Lantern Day, you can light the first lantern.`)]
+  done:[S(`Next Lantern Day, the three big lanterns are yours again, Ash. I've already written your name in the book.`,`Next Lantern Day, you light the lanterns again.`)]
 };
 // Pip's chirps with a bit of context (night, rain, snow, water, low health, a dream, a friend)
 const PIP_CH={

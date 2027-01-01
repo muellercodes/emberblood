@@ -1139,7 +1139,7 @@ const STORY={
   ],
   // (x0_act1.js puts the causeway warning, three lines, in after the third line)
   wren:[
-    ['wren',S(`There you are, Ash. Pebble brought Yara's note an hour ago. Come in, and mind the stacks. They lean.`,`Hello, Ash. Yara's crow said you were coming. Come in.`)],
+    ['wren',S(`There you are, Ash. Pebble brought Yara's note an hour ago. Come in, and mind the stacks. They lean.`,`Hello, Ash. Yara's crow brought a note. Come in.`)],
     ['wren',S(`Five Wards hold the chains. Hollow, which you lit, and four more around the valley: Ash, Crag, Sunken and Frost.`,`Five Wards hold the chains. You lit one. Four are left.`)],
     ['wren',S(`The Scaled Oath holds the Ash Ward, up the Ashen Road. Their High Priest, Morrow, means to put it out for good. Go there next.`,`The Oath holds the Ash Ward, up the Ashen Road. Go there next.`)],
     ['ash',`And when all five are burning?`],
@@ -1149,7 +1149,7 @@ const STORY={
   ],
   ward_ash:[
     ['bram',S(`Hah! Fire in the old stones again! You nailed it, kid. Bram's the name: the Warden with the big hammer and the bigger mouth.`,`Hah! Fire again! You nailed it! I'm Bram. Big hammer, bigger mouth.`)],
-    ['bram',S(`Three Wards left, kid. Crag, Mire and Frost. Take them in whatever order you like. Just don't take them lightly.`,`Three Wards left: Crag, Mire and Frost. Any order you like.`)],
+    ['bram',S(`Three Wards left, kid. Crag, Sunken and Frost. Take them in whatever order you like. Just don't take them lightly.`,`Three Wards left: Crag, Sunken and Frost. Any order you like.`)],
     ['bram',S(`And while you're out there, help folk when you can. A Warden who only looks after rocks is just a rock with opinions.`,`And help people when you can. Not just the Wards.`)]
   ],
   ward_crag:[
@@ -1273,7 +1273,7 @@ const ENDINGS={
   warden:{title:'The Sixth Warden',n:2,lines:[
     ['ash',S(`I'm not going to destroy you, Grandpa. But I'm not letting you out, either.`,`I won't destroy you, Grandpa. But I won't let you out.`)],
     ['narr',S(`Ash lit a sixth Ward-fire at the top of the mountain, with Emberblood fire. This one would never need a thousand-year deadline, because there would always be an Emberblood to tend it.`,`Ash lit a sixth Ward-fire on top of the mountain. An Emberblood will always tend it.`)],
-    ['iska',S(`Welcome, Sixth Warden. It's about time someone younger than eight hundred joined us.`,`Welcome, Sixth Warden. Finally, someone young!`)],
+    ['iska',S(`Welcome, Sixth Warden. It's about time someone younger than the mountain joined us.`,`Welcome, Sixth Warden. Finally, someone young!`)],
     ['ember',S(`(from the rim) He'll pretend he hates the visits. Visit anyway.`,`He'll say he hates visits. Visit anyway.`)],
     ['narr',S(`A grey moth with two pale moons painted on her wings lands on the arm of the throne, beside the sleeping dragon. She looks at you for a long moment. Then she flies straight up, toward the moon.`,`A grey moth lands by the sleeping dragon. She looks at you. Then she flies up to the moon.`)],
     ['narr',S(`Every Lantern Day after that, Ash climbed the mountain to say goodnight to Grandpa. Sometimes, Grandpa almost said goodnight back.`,`Every Lantern Day, Ash climbed up to say goodnight. Sometimes Grandpa almost said it back.`)]]},
@@ -2868,7 +2868,7 @@ const YARA_CH={
   warcamp:[S(`Breathe, Ash. The Hollow Ward is lit. That's one. Four to go, and none of us is getting any younger.`,`One Ward is lit. Four to go.`)],
   three:[S(`Three Wards to go, and the mountain is breathing louder every night. I lie awake and listen to it.`,`Three Wards left. The mountain breathes louder every night.`)],
   gate:[S(`All five Wards burn. A thousand years of Wardens, and a kid with a tail finished the job. Nearly finished it.`,`All five Wards are lit! You nearly did it.`)],
-  done:[S(`A thousand and one Lantern Days. I'll light the first lantern again next year. Unless you'd like to.`,`Next Lantern Day, you can light the first lantern.`)]
+  done:[S(`Next Lantern Day, the three big lanterns are yours again, Ash. I've already written your name in the book.`,`Next Lantern Day, you light the lanterns again.`)]
 };
 // Pip's chirps with a bit of context (night, rain, snow, water, low health, a dream, a friend)
 const PIP_CH={
@@ -14939,7 +14939,7 @@ const SITES={
 const WARD_NAME={hollow:'the Hollow Ward',ash:'the Ash Ward',crag:'the Crag Ward',mire:'the Sunken Ward',frost:'the Frost Ward'};
 const CHAPTER={wake:'Lantern Day',lanterns:'Lantern Day',raid:'Lantern Day',lore:'The Real Story',hollow:'The Real Story',warcamp:'The Kobold and the Bold',wren:'By the Book',oath:'Holy Smoke',three:'High, Low and Snow',gate:'Gate Crasher',summit:'The First Flame',done:'Free Roam'};
 const GOAT_SPOT=[2750,3380];
-const FEST_LINES=['Happy Lantern Day, Ash! Try not to light anything that isn’t a lantern.','The bakery made dragon-shaped buns this year. In your honor. Also as a warning.',S('Elder Yara was up before dawn, writing in her big old book. She won’t say what.','Yara is writing in her big book.'),S('A moth sat on my lantern this morning. Gran always said that means somebody’s coming home.','A moth on a lantern means someone is coming home.'),'Your mom’s been in the forge since dawn. Something about a surprise.'];
+const FEST_LINES=['Happy Lantern Day, Ash! Try not to light anything that isn’t a lantern.','The bakery made dragon-shaped buns this year. In your honor. Also as a warning.',S('Elder Yara was up all night, writing in her big old book. She won’t say what.','Yara wrote in her big book all night.'),S('A moth sat on my lantern this morning. Gran always said that means somebody’s coming home.','A moth on a lantern means someone is coming home.'),'Your mom’s been in the forge since dawn. Something about a surprise.'];
 function siteOpen(k){ const s=SITES[k]; if(G.bossDone[s.boss]||!reached(s.stage)) return false; if(k==='summit'&&!G.flags.gate) return false; return true; }
 function threeLeft(){ return ['crag','mire','frost'].filter(id=>!G.wards[id]); }
 function nearestOf(list){ let b=null,bd=1e18; for(const o of list){ const d=dist2(o.x,o.y,player.x,player.y); if(d<bd){ bd=d; b=o; } } return b; }
@@ -54399,7 +54399,7 @@ function proShowLines(){ return [
   proL('narr',`The dragon sweeps his tail, and all five friends fall over in a heap. Hal laughs so hard he has to sit down on the grass.`,`The dragon swings his tail. All five fall in a heap.`,null,'tumble'),
   proL('nana',`Then up climbed a little girl with horns, called Ember. She wasn't scared of him one bit. She sat down beside him, and she sang.`,`Then a girl with horns, called Ember, climbed up. She sat by him and sang.`,'tender','girl'),
   proL('narr',`Every head on the green turns round to look at you. The puppet's horns are felt, and one of them is sewn on crooked.`,`Everyone turns to look at you. The puppet's horns are felt. One is crooked.`,null,'turn'),
-  proL('narr',`Wendel plays, and everybody sings the old lullaby with her: "Little lantern, burning bright, light the way home through the night. One for you and one for me, and one more, just to see."`,`Everyone sings: "Little lantern, burning bright, light the way home through the night."`,null,'sing',{mood:'lantern'}),
+  proL('narr',`Wendel plays, and the whole green sings the old lullaby along with the puppet girl: "Little lantern, burning bright, light the way home through the night. One for you and one for me, and one more, just to see."`,`Everyone sings: "Little lantern, burning bright, light the way home through the night."`,null,'sing',{mood:'lantern'}),
   proL('nana',`And the grumpy old dragon yawned, and curled up, and fell fast asleep. That's why we hang out the lanterns every summer, dears. To keep the dark small.`,`The dragon fell asleep. That is why we hang lanterns: to keep the dark small.`,'tender','sleep'),
   proL('narr',`Far off, Cinder Mountain gives a long, low rumble. A cup rattles on the bun table.`,`Far off, the mountain rumbles. A cup rattles.`,null,'rumble',{mood:'night'}),
   proL('hal',`Hear that? The old dragon's snoring along!`,`Hear that? The dragon is snoring!`,'laughing'),
@@ -61677,10 +61677,13 @@ B('c1_moon','kid',()=>!!G.flags&&(G.flags.moon==null?100:G.flags.moon)<100&&(G.f
 // cliffs below do not block him; the edges of the roofs do), gaps drop him back to the last roof, the step needs a
 // Double Jump (or the slower ladder at its side), the conveyor bridge lurches, chimneys puff steam on a beat, and a
 // clothesline slides him down to the last roof. She runs at 115 percent of Ash's walk and drops moth bombs.
+// (nightly Jan 1 2027, the human check in tools/playtest/hc_roofchase.py: the wide gap had its corner right at the lip, so
+// Ash had to turn and jump in the same instant; it now has a straight run-up. And a full sprint ran dry just as the
+// roofs ended, so one slip left Ash slower than her for good: on the roofs a sprint costs half on Normal, less on Easy.)
 const C1R={w:112,
   // [x0,y0,x1,y1,kind]: roof, gap, conv, steam, step, line, dome (the dome segments follow an arc)
   segs:[[7950,24870,8200,24800,'roof'],[8200,24800,8220,24620,'roof'],[8220,24620,7990,24600,'roof'],[7990,24600,7910,24600,'gap'],
-    [7910,24600,7740,24700,'roof'],[7740,24700,7640,24810,'roof'],[7640,24810,7531,24797,'gap2'],[7531,24797,7470,24610,'roof'],
+    [7910,24600,7740,24700,'roof'],[7740,24700,7729,24821,'roof'],[7729,24821,7640,24810,'roof'],[7640,24810,7531,24797,'gap2'],[7531,24797,7470,24610,'roof'],
     [7470,24610,7438,24530,'dome'],[7438,24530,7445,24440,'dome'],[7445,24440,7490,24365,'dome'],[7490,24365,7380,24380,'roof'],
     [7380,24380,7200,24400,'conv'],[7200,24400,7120,24360,'roof'],[7120,24360,6960,24340,'steam'],[6960,24340,6890,24450,'roof'],
     [6890,24450,6866,24530,'step'],[6866,24530,6820,24610,'roof'],[6820,24610,6650,24660,'line'],[6650,24660,6700,24520,'roof']],
@@ -61702,6 +61705,9 @@ const c1RChase=()=>!!(G&&G.mini&&G.mini.kind==='c_roofchase');
 { const base=terrainFix; terrainFix=function(e,ox,oy){ if(e===player&&c1RChase()) return c1RConfine(e,ox,oy); return base(e,ox,oy); }; }
 { const base=landOK; landOK=function(x,y){ if(c1RChase()&&x<IZX-50) return c1RProj(x,y).d<C1R.w/2+4; return base(x,y); }; }
 { const base=addOccluders; addOccluders=function(list){ if(c1RChase()) return; return base(list); }; }
+// and the house doors in the street below are not doors up here: running over one on the roofs took Ash inside,
+// which ended the chase (the human check found it at the first corner, over a Clock Quarter house)
+{ const base=doorWalkTick; doorWalkTick=function(dt){ if(c1RChase()&&!AREA) return; return base(dt); }; }
 // x1_world gives the Clock Quarter real height (level 2 streets, level 3 roofs, towers): the chase runs on its own roof
 // layer, so while it runs the faces underneath neither stop, climb nor hop Ash; the route's edges are the only walls
 { const base=updatePlayer; updatePlayer=function(dt,inp){ if(c1RChase()&&!AREA&&typeof ELV!=='undefined'){ ELV.ign++; try{ return base(dt,inp); } finally{ ELV.ign--; } } return base(dt,inp); }; }
@@ -61733,6 +61739,8 @@ MINI.c_roofchase={
   update(M,dt){
     const p=player, easy=c1Easy();
     if(M.done) return;
+    // a sprint costs less up here (Normal half, Easy a third, Hard the full price): one slip must not leave Ash winded and slower than her
+    if(p.sprinting&&!c1Hard()) p.stamina=Math.min(p.maxStamina,p.stamina+16*((p.stats&&p.stats.sprintK)||1)*(easy?0.67:0.5)*dt);
     // Ash's progress along the roofs
     const P=c1RProj(p.x,p.y); M.as=P.s; const air=(p.z||0)>2||p.flying;
     const g=P.g;
