@@ -33,7 +33,7 @@ open items; and a last line "Pushed: <the exact push text, or none>".
   from the Hollow Ward to the gate while the Ward was snuffed by an Oath cultist (works, but reads as Fennick doing it).
 - Files: game/src/x1_story.js, a1d_story.js, a1l_story2.js, a9c_story.js, x0_prologue.js; tools/playtest/hc_roofchase.py,
   README.md; notes/NIGHTLY.md; .gitignore; docs/ rebuilt.
-- Main: nightly-2027-01-01 merged into main and pushed. Live build.txt: checked after the push (line below).
+- Main: nightly-2027-01-01 merged into main and pushed. Live build.txt: could not be checked; the fetch of playemberblood.com/build.txt waited on a permission prompt nobody was there to answer. Expected 129499783ee649f8.
 - Open: the Gearhaven band; the Act I driver for the suite; next human check c_dogchase; next story slice 2 (Act I people
   and side quests).
 - Pushed: Emberblood: the rooftop chase is fair now. A kid-speed bot wins 5 of 5 on Normal, was 1 of 5. A house door under the roofs was ending the chase.
