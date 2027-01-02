@@ -1464,7 +1464,7 @@ const QDEFS={
       {t:'talk',npc:'bertram',text:'See how the Lantern Bun turned out',lines:[['bertram',S(`It's... perfect. I had a joke ready, and this bun deserves better. Go on, have the first one.`,`It's perfect! Go on, have the first one.`)],['narr',`You eat the Lantern Bun. It's warm all the way down to the tip of your tail.`],['bertram',`Maybe I'll take one to Tilly. After nine years. Maybe.`]],reward:{coins:40,maxhp:15,bless:1}}
     ]},
   hollow:{title:'Lost in the Hollow',giver:'rook',min:'warcamp',
-    offer:[['rook',`Ash! My sister Juniper went to map Whisperwood Hollow three days ago. She said she'd be back by supper.`],['rook',`Juniper is NEVER late for supper. The cave is west of the war camp road, deep in the woods. Please find her.`]],
+    offer:[['rook',S(`Ash! My sister Juniper went to map Whisperwood Hollow before Lantern Day. She said she'd be back by supper.`,`Ash! My sister Juniper went into Whisperwood Hollow. She is not back.`)],['rook',`Juniper is NEVER late for supper. The cave is west of the war camp road, deep in the woods. Please find her.`]],
     steps:[
       {t:'flag',flag:'juniper_found',text:'Find Juniper inside Whisperwood Hollow, west of the war camp road',at:'cave:whisper'},
       {t:'talk',npc:'rook',text:'Tell Rook his sister is safe',lines:[['rook',`JUNIPER! She came in the door covered in bat poop and yelling about you! You're the best, Ash.`],['juniper',`Here. My map of every cave and secret spot in the valley. Two years of work. Don't spill anything on it.`]],give:{juniper_map:1,map_x3:1},reward:{coins:25,xp:80}}
@@ -4001,6 +4001,9 @@ function doorWalkTick(dt){
   if(DW.bumpT>0) DW.bumpT-=dt;
   if(DW.note){ DW.note.t+=dt; if(DW.note.t>DW.note.dur) DW.note=null; }
   if(scene!=='play'||p.dead||p.flying||(p.z||0)>2||G.fishing||G.fade>0.6) return;
+  // going inside ends a minigame outdoors (miniUpdate), so during one the doors Ash runs past do not take him in
+  // (the Dog Chase human check ran into a Lower Town door on the quay, which ended the chase)
+  if(!AREA&&G.mini&&G.mini.kind!=='simon') return;
   const push=dwPush(p);
   if(AREA){
     if(AREA.kind==='house') floorStairsWalk(push);
@@ -100892,7 +100895,7 @@ quest({
       ['fennick', "Ash! Welcome to Wick's Lamps & Oils. We are, um, out of oil.", 'Welcome! We are out of oil.'],
       ['ash', 'I found your Oath badge. And the spare key to the North Gate.', 'I found your badge. And the gate key.', { ref: 'north_gate' }],
       ['fennick', '...W for Wick. I knew I should have used a fake name.', 'W for Wick. I needed a fake name.'],
-      ['fennick', 'My barrels were empty, Ash. They said leave the gate open, and the oil would never run out.', 'My oil ran out. They promised oil forever.'],
+      ['fennick', 'My barrels were empty, Ash. They gave me gold, but there was no oil to buy. They said leave the gate open, and the oil would never run out.', 'My oil ran out. Their gold could not buy more. They promised oil forever.'],
       ['ash', 'Kobolds burned two houses, Fennick. And the Ward went out.', 'Kobolds burned two houses!'],
       ['fennick', "I know. I didn't think. I see those two black roofs every time I open my shutters.", 'I know. I see those burnt roofs every day.'],
       { choose: 'fennick', ask: ['What should happen to Fennick?', 'What happens to Fennick?'], pick: [
@@ -101658,7 +101661,7 @@ people({
     rook: [
       // callbacks: what Ash asked him on Lantern Day; and what Elka wrote back to him about Ash
       { if: 'said rook_where_juniper quest hollow active', once: true,
-        say: ["You asked where Juniper was, this morning. I said she'd be back. I just wanted it to be true.", 'This morning I said she would be back. I wanted it to be true.'] },
+        say: ["You asked where Juniper was, on Lantern Day. I said she'd be back. I just wanted it to be true.", 'On Lantern Day I said she would be back. I wanted it to be true.'] },
       { if: 'said elka_rook_brave', once: true,
         say: ["Elka wrote. She says you told her I'm brave. Is that true? Don't answer. It's true.", 'Elka says you said I am brave. Don\'t answer. It\'s true.'] },
       { if: 'stage<raid',
@@ -101817,7 +101820,7 @@ people({
           { t: ['I ate a candle. Does that count?', 'I ate a candle.'], tone: 'silly', f: 0.5,
             say: ['Was it a good candle? ...Never mind. Scone.', 'Was it a good one? Never mind. Scone.'] },
         ] },
-      { if: 'stage>=wren !flag act1_done',
+      { if: 'stage>=wren !said osric_never_writes !said nana_osric_write !flag act1_done',
         say: ["My Osric hasn't written since spring. Too busy being Captain of the Watch, he says. Too busy losing my letters, I say.", 'Osric has not written since spring.'],
         re: [
           { t: ["I'll tell him to write to you.", "I'll tell him to write."], tone: 'kind', f: 0.5, then: ['said nana_osric_write'],
@@ -101959,8 +101962,8 @@ people({
             say: ["You're sweet. I'd call it the Soggy Salmon. Bertram would make the buns, if they float.", 'You are sweet. The Soggy Salmon!'] },
           { t: ['Only if the frogs pay.', 'Only if the frogs pay.'], say: ['Frogs never pay. They just sit on the beds and look at you.', 'Frogs never pay. They just sit there.'] },
         ] },
-      { if: 'stage=done',
-        say: ["Lantern Night in Emberhollow, and I'm going. Two days ago I'd have said never. Bertram says bring nutmeg. I'm bringing extra.", 'I am going to Lantern Night. With extra nutmeg.'],
+      { if: 'stage=done quest bun done',
+        say: ["Lantern Night in Emberhollow, and I'm going. Not long ago I'd have said never. Bertram says bring nutmeg. I'm bringing extra.", 'I am going to Lantern Night. With extra nutmeg.'],
         re: [
           { t: ['He will love that.', 'He will love that.'], say: ['He will pretend to hate it. That is how I will know.', 'He will pretend to hate it.'] },
           { t: ['Who will look after the inn?', 'Who runs the inn?'], say: ['Nib. Nib has promised not to sell anything. We shall see.', 'Nib. He promised not to sell anything.'] },
@@ -102130,7 +102133,7 @@ people({
           { t: ['Could you make one fireproof?', 'Could you make one fireproof?'], say: ['I made Juniper Ashby a fireproof map case. A hat is only a case for a head.', 'I made Juniper a fireproof map case. Yes.'] },
         ] },
       { if: 'stage>=three !flag act1_done',
-        say: ["Hob has lost another scarf. That's nine. I've started on ten, out of spite.", 'Hob lost another scarf. I am making ten.'],
+        say: ["Hob has lost another scarf. I've stopped counting. I've started the next one, out of spite.", 'Hob lost another scarf. I am making another.'],
         re: [
           { t: ['Maybe the wind takes them.', 'Maybe the wind takes them.'], then: ['said marigold_scarves'],
             say: ['The wind is Hob. He gives them to anybody who looks cold. He thinks I do not know.', 'Hob gives them away. He thinks I do not know.'] },
@@ -102326,7 +102329,7 @@ people({
             say: ['I never visit? She never visits! Tell her that. No. Do not tell her that.', 'She never visits! Do not tell her I said that.'] },
         ] },
       { if: 'stage=done',
-        say: ["I'm coming down for Lantern Night. First time in twenty years. I've a lump of star-iron for the bonfire. It won't burn. It'll just sit there looking pleased.", 'I am coming to Lantern Night. With star-iron.'],
+        say: ["I'm coming down for Lantern Night. My first one in twenty years. I've a lump of star-iron for the bonfire. It won't burn. It'll just sit there looking pleased.", 'I am coming to Lantern Night. With star-iron.'],
         re: [
           { t: ['Mom will be so glad.', 'Mom will be glad.'], say: ['She will tell me I look old. I will tell her she looks older. Then we will both be happy.', 'She will say I look old. Then we will both be happy.'] },
           { t: ['Will the rocks miss you?', 'Will the rocks miss you?'], tone: 'silly', say: ['They will manage one night. They have managed a million years.', 'They will manage one night.'] },
