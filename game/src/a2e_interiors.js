@@ -395,6 +395,9 @@ function doorWalkTick(dt){
   if(DW.bumpT>0) DW.bumpT-=dt;
   if(DW.note){ DW.note.t+=dt; if(DW.note.t>DW.note.dur) DW.note=null; }
   if(scene!=='play'||p.dead||p.flying||(p.z||0)>2||G.fishing||G.fade>0.6) return;
+  // going inside ends a minigame outdoors (miniUpdate), so during one the doors Ash runs past do not take him in
+  // (the Dog Chase human check ran into a Lower Town door on the quay, which ended the chase)
+  if(!AREA&&G.mini&&G.mini.kind!=='simon') return;
   const push=dwPush(p);
   if(AREA){
     if(AREA.kind==='house') floorStairsWalk(push);

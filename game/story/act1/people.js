@@ -546,7 +546,7 @@ people({
     rook: [
       // callbacks: what Ash asked him on Lantern Day; and what Elka wrote back to him about Ash
       { if: 'said rook_where_juniper quest hollow active', once: true,
-        say: ["You asked where Juniper was, this morning. I said she'd be back. I just wanted it to be true.", 'This morning I said she would be back. I wanted it to be true.'] },
+        say: ["You asked where Juniper was, on Lantern Day. I said she'd be back. I just wanted it to be true.", 'On Lantern Day I said she would be back. I wanted it to be true.'] },
       { if: 'said elka_rook_brave', once: true,
         say: ["Elka wrote. She says you told her I'm brave. Is that true? Don't answer. It's true.", 'Elka says you said I am brave. Don\'t answer. It\'s true.'] },
       { if: 'stage<raid',
@@ -705,7 +705,7 @@ people({
           { t: ['I ate a candle. Does that count?', 'I ate a candle.'], tone: 'silly', f: 0.5,
             say: ['Was it a good candle? ...Never mind. Scone.', 'Was it a good one? Never mind. Scone.'] },
         ] },
-      { if: 'stage>=wren !flag act1_done',
+      { if: 'stage>=wren !said osric_never_writes !said nana_osric_write !flag act1_done',
         say: ["My Osric hasn't written since spring. Too busy being Captain of the Watch, he says. Too busy losing my letters, I say.", 'Osric has not written since spring.'],
         re: [
           { t: ["I'll tell him to write to you.", "I'll tell him to write."], tone: 'kind', f: 0.5, then: ['said nana_osric_write'],
@@ -847,8 +847,8 @@ people({
             say: ["You're sweet. I'd call it the Soggy Salmon. Bertram would make the buns, if they float.", 'You are sweet. The Soggy Salmon!'] },
           { t: ['Only if the frogs pay.', 'Only if the frogs pay.'], say: ['Frogs never pay. They just sit on the beds and look at you.', 'Frogs never pay. They just sit there.'] },
         ] },
-      { if: 'stage=done',
-        say: ["Lantern Night in Emberhollow, and I'm going. Two days ago I'd have said never. Bertram says bring nutmeg. I'm bringing extra.", 'I am going to Lantern Night. With extra nutmeg.'],
+      { if: 'stage=done quest bun done',
+        say: ["Lantern Night in Emberhollow, and I'm going. Not long ago I'd have said never. Bertram says bring nutmeg. I'm bringing extra.", 'I am going to Lantern Night. With extra nutmeg.'],
         re: [
           { t: ['He will love that.', 'He will love that.'], say: ['He will pretend to hate it. That is how I will know.', 'He will pretend to hate it.'] },
           { t: ['Who will look after the inn?', 'Who runs the inn?'], say: ['Nib. Nib has promised not to sell anything. We shall see.', 'Nib. He promised not to sell anything.'] },
@@ -1018,7 +1018,7 @@ people({
           { t: ['Could you make one fireproof?', 'Could you make one fireproof?'], say: ['I made Juniper Ashby a fireproof map case. A hat is only a case for a head.', 'I made Juniper a fireproof map case. Yes.'] },
         ] },
       { if: 'stage>=three !flag act1_done',
-        say: ["Hob has lost another scarf. That's nine. I've started on ten, out of spite.", 'Hob lost another scarf. I am making ten.'],
+        say: ["Hob has lost another scarf. I've stopped counting. I've started the next one, out of spite.", 'Hob lost another scarf. I am making another.'],
         re: [
           { t: ['Maybe the wind takes them.', 'Maybe the wind takes them.'], then: ['said marigold_scarves'],
             say: ['The wind is Hob. He gives them to anybody who looks cold. He thinks I do not know.', 'Hob gives them away. He thinks I do not know.'] },
@@ -1214,7 +1214,7 @@ people({
             say: ['I never visit? She never visits! Tell her that. No. Do not tell her that.', 'She never visits! Do not tell her I said that.'] },
         ] },
       { if: 'stage=done',
-        say: ["I'm coming down for Lantern Night. First time in twenty years. I've a lump of star-iron for the bonfire. It won't burn. It'll just sit there looking pleased.", 'I am coming to Lantern Night. With star-iron.'],
+        say: ["I'm coming down for Lantern Night. My first one in twenty years. I've a lump of star-iron for the bonfire. It won't burn. It'll just sit there looking pleased.", 'I am coming to Lantern Night. With star-iron.'],
         re: [
           { t: ['Mom will be so glad.', 'Mom will be glad.'], say: ['She will tell me I look old. I will tell her she looks older. Then we will both be happy.', 'She will say I look old. Then we will both be happy.'] },
           { t: ['Will the rocks miss you?', 'Will the rocks miss you?'], tone: 'silly', say: ['They will manage one night. They have managed a million years.', 'They will manage one night.'] },

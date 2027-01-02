@@ -241,7 +241,7 @@ quest({
       ['fennick', "Ash! Welcome to Wick's Lamps & Oils. We are, um, out of oil.", 'Welcome! We are out of oil.'],
       ['ash', 'I found your Oath badge. And the spare key to the North Gate.', 'I found your badge. And the gate key.', { ref: 'north_gate' }],
       ['fennick', '...W for Wick. I knew I should have used a fake name.', 'W for Wick. I needed a fake name.'],
-      ['fennick', 'My barrels were empty, Ash. They said leave the gate open, and the oil would never run out.', 'My oil ran out. They promised oil forever.'],
+      ['fennick', 'My barrels were empty, Ash. They gave me gold, but there was no oil to buy. They said leave the gate open, and the oil would never run out.', 'My oil ran out. Their gold could not buy more. They promised oil forever.'],
       ['ash', 'Kobolds burned two houses, Fennick. And the Ward went out.', 'Kobolds burned two houses!'],
       ['fennick', "I know. I didn't think. I see those two black roofs every time I open my shutters.", 'I know. I see those burnt roofs every day.'],
       { choose: 'fennick', ask: ['What should happen to Fennick?', 'What happens to Fennick?'], pick: [

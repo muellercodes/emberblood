@@ -15,7 +15,7 @@ const QDEFS={
       {t:'talk',npc:'bertram',text:'See how the Lantern Bun turned out',lines:[['bertram',S(`It's... perfect. I had a joke ready, and this bun deserves better. Go on, have the first one.`,`It's perfect! Go on, have the first one.`)],['narr',`You eat the Lantern Bun. It's warm all the way down to the tip of your tail.`],['bertram',`Maybe I'll take one to Tilly. After nine years. Maybe.`]],reward:{coins:40,maxhp:15,bless:1}}
     ]},
   hollow:{title:'Lost in the Hollow',giver:'rook',min:'warcamp',
-    offer:[['rook',`Ash! My sister Juniper went to map Whisperwood Hollow three days ago. She said she'd be back by supper.`],['rook',`Juniper is NEVER late for supper. The cave is west of the war camp road, deep in the woods. Please find her.`]],
+    offer:[['rook',S(`Ash! My sister Juniper went to map Whisperwood Hollow before Lantern Day. She said she'd be back by supper.`,`Ash! My sister Juniper went into Whisperwood Hollow. She is not back.`)],['rook',`Juniper is NEVER late for supper. The cave is west of the war camp road, deep in the woods. Please find her.`]],
     steps:[
       {t:'flag',flag:'juniper_found',text:'Find Juniper inside Whisperwood Hollow, west of the war camp road',at:'cave:whisper'},
       {t:'talk',npc:'rook',text:'Tell Rook his sister is safe',lines:[['rook',`JUNIPER! She came in the door covered in bat poop and yelling about you! You're the best, Ash.`],['juniper',`Here. My map of every cave and secret spot in the valley. Two years of work. Don't spill anything on it.`]],give:{juniper_map:1,map_x3:1},reward:{coins:25,xp:80}}
