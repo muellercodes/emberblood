@@ -6,6 +6,34 @@ check (which part, pass rate on Normal and Easy before and after, what changed);
 what was fixed, what is left for next time); files changed; whether main was updated and the live build.txt matched;
 open items; and a last line "Pushed: <the exact push text, or none>".
 
+## 2027-01-02
+- Suite (main before tonight): 84 ok, 0 failed, 15 warnings in 32 minutes. The same 15 side quests as Jan 1; nothing new.
+  Saves: all five load. Screenshots: nothing newly broken (the Gearhaven falls band is still there). On the branch after
+  the fixes: 84 ok, 0 failed, the same 15 warnings, saves all load. hc_roofchase re-run on the branch: Normal 3 of 3.
+- Human check: c_dogchase (tools/playtest/hc_dogchase.py, new). Before: Normal 2 of 5, Easy 3 of 5, and every loss was
+  the same thing: a Lower Town door on the quay, between Bolt's second and third stops, took Ash inside and the chase
+  ended ("You went inside") with the quest back to its start. After: Normal 5 of 5, Easy 5 of 5. The fix is at the
+  cause, for every outdoor minigame: doorWalkTick (a2e_interiors.js) no longer walks Ash through a door while a minigame
+  other than simon runs, since going inside ends them all (miniUpdate). The chase itself is unchanged (about 8 seconds
+  for the bot). Noted, not changed: there is no real height at the cranes, Bolt's "up high" stops are on the piers and in
+  the water, and the HUD still says "Grapple up the cranes"; a kid who grabs a crane hook just hangs there until he jumps.
+- Story slice 2 (Act I people and side quests), 8 lines: Fennick's confession now says the Oath paid him gold but there
+  was no oil to buy (closes last night's open item: Hob's gold clue vs the oil motive); Rook's callback says "on Lantern
+  Day" (was "this morning", wrong when the hollow quest comes days later); Rook's hollow offer says Juniper left "before
+  Lantern Day" (was "three days ago" at the war camp stage, against Rook's own Lantern Day line); Nana stops saying
+  Osric never writes once Ash has told Osric or promised to make him write; Tilly's Lantern Night line needs the bun
+  quest done and drops "two days ago"; Marigold no longer counts Hob's scarves as nine going on ten (her errand already
+  calls one his tenth); Gorran says it is his first Lantern Night in twenty years (he has seen Ash as a baby).
+  Left for next time: the Trial sign still says "dragons of level N and up" (kept on purpose: it matches the HUD's LEVEL,
+  and another word would hide the hint); Quill's "third fallen star" has no payoff in Act I; Elka says "Dad" and "Ulf" in
+  ways that leave it unclear whether Ulf is her dad; the Mayor's ribbon-cutting invitation can be carried while he says
+  the ribbon must wait; the old QDEFS gate steps (a1f_qdata.js) still hold Wren's older wording of the Oath plan.
+- Files: game/src/a2e_interiors.js, a1f_qdata.js; game/story/act1/a1_gate.js, people.js; tools/playtest/hc_dogchase.py,
+  README.md; notes/NIGHTLY.md; docs/ rebuilt.
+- Main: nightly-2027-01-02 merged into main and pushed (ae60ef6). Live build.txt: could not be read again (the fetch waited on a permission prompt nobody answered, and the shell cannot reach the site); GitHub's pages build and deployment run for ae60ef6 finished with success. Expected a4bcff4abfdc75f5.
+- Open: the Gearhaven band; the Act I driver for the suite; next human check a1_follow; next story slice 3 (Act II main).
+- Pushed: Emberblood: the Dog Chase is fair now. A kid-speed bot wins 5 of 5 on Normal, was 2 of 5. A door on the quay was ending it; no door ends a minigame now.
+
 ## 2027-01-01
 - Suite (main before tonight): 84 ok, 0 failed, 15 warnings in 33 minutes. Same 15 side quests the autoplay cannot finish
   after their act as Dec 31 (m_race is among them); nothing new. Saves: all five load. Screenshots: nothing newly broken.

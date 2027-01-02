@@ -39,7 +39,9 @@ log of each attempt). Run human checks while the suite is not running when you c
 The rotation, in order (the log says which was done last; take the next one not marked passed in the last 14 nights):
 - c_roofchase, the rooftop chase in Gearhaven (Act II). Drew says it is almost impossible for a person. First.
   Passed Jan 1 2027 after fixes (tools/playtest/hc_roofchase.py; re-run it when the chase or Gearhaven changes).
-- c_dogchase (Act II), a1_follow and a1_skimrace (Act I), c_chalkwalk and c_regatta (Act II), f_sledrace (Act III),
+- c_dogchase (Act II). Passed Jan 2 2027 after a fix (tools/playtest/hc_dogchase.py): a door Ash ran past on the quay took
+  him inside, which ended the chase; now no door takes Ash in during any outdoor minigame.
+- a1_follow and a1_skimrace (Act I), c_chalkwalk and c_regatta (Act II), f_sledrace (Act III),
   m_swimrace and m3p_fish (Act IV), the generic minis (race, chase, skyrace, seek, simon, defend) where the story uses them.
 - The Lantern Night thief chase (Act I), the ice slide rooms of the Glacier Maze (Act III), the ascent puzzles (Act V).
 - Boss fights, one a night, act by act (list them here the first time you reach them).
